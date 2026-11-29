@@ -1,0 +1,7 @@
+set,class,precision,recall,f1,support
+train,0,0.9603,0.9988,0.9791,21745
+train,1,0.999,0.9669,0.9827,27110
+train,accuracy,,,0.9811,48855
+test,0,0.9609,0.9982,0.9792,5436
+test,1,0.9985,0.9674,0.9827,6778
+test,accuracy,,,0.9811,12214

@@ -1,0 +1,5 @@
+,cap-diameter,stem-height,stem-width,poison_flag
+cap-diameter,1.0,0.42,0.7,-0.18
+stem-height,0.42,1.0,0.44,-0.12
+stem-width,0.7,0.44,1.0,-0.2
+poison_flag,-0.18,-0.12,-0.2,1.0

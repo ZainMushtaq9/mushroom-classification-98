@@ -1,0 +1,3 @@
+set,rows,features,poisonous,edible
+train,48855,82,27110,21745
+test,12214,82,6778,5436

@@ -1,0 +1,15 @@
+cap-color,count,percent,feature,does-bruise-or-bleed
+n,24218,39.66,cap-color,
+y,8543,13.99,cap-color,
+w,7666,12.55,cap-color,
+g,4420,7.24,cap-color,
+e,4035,6.61,cap-color,
+o,3656,5.99,cap-color,
+r,1782,2.92,cap-color,
+u,1709,2.8,cap-color,
+p,1703,2.79,cap-color,
+k,1279,2.09,cap-color,
+b,1230,2.01,cap-color,
+l,828,1.36,cap-color,
+,50479,82.66,does-bruise-or-bleed,f
+,10590,17.34,does-bruise-or-bleed,t
