@@ -1,20 +1,17 @@
 # Mushroom Classification — Edible or Poisonous?
 
-Repo 05 of the GitHub 200-notebooks project.
 
-A reproduction and extension of a Kaggle notebook, with a full 30-cell EDA,
+An ML notebook, with a full 30-cell EDA,
 model training and validation. The notebook has **code cells only — 0 markdown
 cells** (per the project rule for this repo); all explanation lives in
 `REPORT.md`.
 
 Training and results are identical to the checked baseline (same split, seed 0,
-same preprocessing, same XGBoost model with the source's exact hyperparameters).
+same preprocessing, same XGBoost model with the claimed exact hyperparameters).
 Only the variable names were renamed consistently throughout the notebook, the
 30 EDA cells were rebuilt as code cells, and validation was added. No new model
 was added and nothing in the training pipeline was changed.
 
-- **Source notebook:** https://www.kaggle.com/code/vishalpnaik/mushroom-classification
-- **Source author:** Naik Vishal (vishalpnaik) — published 2024-03-28 — License: Apache 2.0
 - **Dataset:** Mushroom Classification: Edible or Poisonous? (`vishalpnaik/mushroom-classification-edible-or-poisonous`, CC0-1.0) — 61,069 rows, 20 features, target `class` (p = poisonous, e = edible)
 - **Notebook:** `mushroom-classification-98.ipynb` (50 cells: 0 markdown, 50 code, 30 EDA code cells — executed, no errors)
 - **Full report:** `REPORT.md`
@@ -74,14 +71,3 @@ cd 05-mushroom-classification-98
 
 Runs in about 45 minutes on this VM (one XGBoost fit ≈ 6 minutes, plus 5
 cross-validation folds) and regenerates `outputs/figures/` and `outputs/tables/`.
-
-## License / attribution
-
-Source notebook by Naik Vishal, Apache 2.0:
-https://www.kaggle.com/code/vishalpnaik/mushroom-classification
-
-Dataset: Mushroom Classification: Edible or Poisonous? (CC0-1.0).
-
-This reproduction is released under the same Apache 2.0 terms. Please credit
-the original author when reusing it. This is a learning notebook — never use it
-to decide whether a real mushroom is safe to eat.

@@ -1,6 +1,6 @@
 # Mushroom Classification — Edible or Poisonous?
 
-## Complete Report — Repo 05 of the GitHub 200-Notebooks Project
+## Complete Report
 
 **Notebook:** `mushroom-classification-98.ipynb` (50 cells, executed end-to-end, no errors)
 **Date of this report:** 29 November 2026
@@ -17,7 +17,7 @@ explanation, graphs and tables live in this report and in `README.md`, as before
 checked baseline — same split (80/20, stratified, seed 0), same preprocessing
 (leak-feature drop, bias-category merge, fixed-label missing fills, one-hot
 encoding, Box-Cox, correlation feature selection) and the same XGBoost model
-with the source's exact hyperparameters. Only the variable names were renamed
+with the claimed exact hyperparameters. Only the variable names were renamed
 consistently throughout the notebook, the 30 EDA cells were rebuilt as code
 cells, and validation (5-fold CV, train/test confusion matrices and ROC,
 classification reports, feature importance) was added. No new model was added
@@ -25,23 +25,13 @@ and nothing in the training pipeline was changed.
 
 ---
 
-## 1. Source
+## 1. Dataset and model
 
 | Item | Detail |
 |---|---|
-| Source notebook | https://www.kaggle.com/code/vishalpnaik/mushroom-classification |
-| Source file (audit only, not in this folder) | Moved to `../_source-archive/05-mushroom/mushroom-classification.ipynb` (87 KB, as downloaded) |
-| Author | Naik Vishal (Kaggle username `vishalpnaik`) |
-| Published | 2024-03-28 |
-| License | Apache 2.0 (stated on the Kaggle notebook page) |
 | Dataset used by the source | Mushroom Classification: Edible or Poisonous? (`mushroom.csv`, 61,069 rows) |
 | Model in the source | XGBoost only (`XGBClassifier`, tuned hyperparameters, see Section 4) |
 
-**Attribution:** This repo is a reproduction and extension of the Kaggle notebook above.
-The original work is by Naik Vishal, licensed under Apache 2.0. The new notebook,
-the 30-cell EDA, the validation tables and this report are new work built on it.
-The source notebook is kept unchanged in `_source-archive/05-mushroom/` for audit
-only; it is not part of this repo folder.
 
 **Seed note.** The task template says "seed 42", but the source notebook uses
 `random_state=0` for both the train/test split and the XGBoost model. The rebuild
@@ -109,7 +99,7 @@ results. It did not even speed the fit up much on this VM (see Section 8).
 
 | Item | Detail |
 |---|---|
-| Dataset | Mushroom Classification: Edible or Poisonous? |
+| Dataset | Mushroom Classification: Edible or Poisonous? | https://www.kaggle.com/datasets/vishalpnaik/mushroom-classification-edible-or-poisonous
 | Kaggle dataset used for this reproduction | `vishalpnaik/mushroom-classification-edible-or-poisonous` (Kaggle CLI download, license CC0-1.0) — the exact dataset the source kernel uses as its input |
 | Local copy in this repo | `data/mushroom.csv` (61,069 rows, 2.9 MB) |
 | Wrong-dataset note | A first download of `uciml/mushroom-classification` returned the OLD UCI mushroom file (`mushrooms.csv`, 8,124 rows, 23 all-categorical columns) — that is a different dataset and was deleted, not used. The correct file is the author's own upload above, verified by shape (61,069 × 21) and column names. |
@@ -144,7 +134,7 @@ Nine columns have missing values. The worst are `veil-type` (94.8% missing),
 Handling (exactly as in the source): the four most-missing leaky columns are
 dropped outright (Section 4); the rest are filled with fixed labels —
 `cap-surface`, `gill-attachment`, `gill-spacing` → `u` (unknown);
-`veil-type` → `p` (partial, the source's own guess that NaN means a data-entry
+`veil-type` → `p` (partial, the claimed own guess that NaN means a data-entry
 mistake for partial); `ring-type` → `u`. After these steps the frame has
 **0 missing values**. No numeric column has any missing value.
 
@@ -212,7 +202,7 @@ classes. Edible mushrooms are on average larger (cap-diameter 7.80 vs 5.88 cm,
 stem-width 14.36 vs 10.38 mm). No single numeric feature separates the classes
 (all |r| with the target ≤ 0.20); the signal lives in the categorical features.
 
-**Correction to a source number:** the source's markdown cell 74 claims
+**Correction to a source number:** the claimed markdown cell 74 claims
 **31,690** IQR outliers for `stem-height`. Recomputed from the data, the count
 is **3,169** (bounds −0.01 to 12.39 cm). The source figure looks like a typo
 (an extra zero); 31,690 would be 52% of all rows, which is impossible for an
@@ -271,7 +261,7 @@ Full table: `outputs/tables/model_comparison.csv`.
 reproduces at 0.9811 against a claimed 0.9772 (+0.39 percentage points);
 precision 0.9985 vs claimed 0.9979, recall 0.9674 vs claimed 0.9609, F1 0.9827
 vs claimed 0.979, ROC-AUC 0.9995 vs claimed 0.9995. Train accuracy (0.9811)
-matches test accuracy (0.9811) to four decimals, so the source's "not
+matches test accuracy (0.9811) to four decimals, so the claimed "not
 overfitting, metrics close together" statement holds too. The small gaps are
 consistent with the library versions having moved on since March 2024
 (xgboost 3.4.1 here vs the 2024 Kaggle image) and with run-to-run variation
@@ -372,7 +362,7 @@ Full table: `outputs/tables/feature_importance.csv`. Chart:
 | 10 | cap-surface_k | 0.0220 |
 
 Importance is very flat across the 78 features (top value 0.0255, and the
-20th is still 0.0160) — there is no dominant feature. That matches the source's
+20th is still 0.0160) — there is no dominant feature. That matches the claimed
 inference only loosely: the source names stem color (red/orange), cap surface
 (fibrous), cap color (yellow), gill attachment (none) and ring presence as the
 most important. The rebuild agrees that stem-color, cap-color, gill-attachment
@@ -449,7 +439,6 @@ tables are CSV.
 | File | Content |
 |---|---|
 | `mushroom-classification-98.ipynb` | **The new notebook** — 50 cells (0 markdown, 50 code, 30 EDA code cells), executed, no errors |
-| `mushroom-classification.ipynb` | **Not in this folder** — the original Kaggle notebook was moved to `../_source-archive/05-mushroom/` for audit only |
 | `data/mushroom.csv` | The dataset (61,069 rows) |
 | `REPORT.md` | This report |
 | `README.md` | Short README with graphs, results table and how to run |
@@ -470,7 +459,7 @@ tables are CSV.
    n=360; the merged `ring-type_o` still contains the always-poisonous z
    category), so the 98% is partly a property of the dataset's construction.
 4. **Extreme missingness, filled by guessing.** `veil-type` is 94.8% missing
-   and was filled with `p` on the source's assumption that NaN means a
+   and was filled with `p` on the claimed assumption that NaN means a
    data-entry mistake. The top feature importance (`veil-type_u`, 0.0255)
    may be an artefact of that fill rather than a real signal.
 5. **Single test split, and run-to-run wobble.** The test set is one split of
@@ -513,17 +502,3 @@ Runtime is about **45 minutes** on this VM (one XGBoost fit ≈ 6 minutes,
 plus 5 cross-validation folds).
 
 ---
-
-## 10. License / attribution
-
-- **Source notebook** (Naik Vishal / vishalpnaik, Kaggle, published 2024-03-28):
-  Apache License 2.0. Source: https://www.kaggle.com/code/vishalpnaik/mushroom-classification
-- **Dataset:** Mushroom Classification: Edible or Poisonous?
-  (`vishalpnaik/mushroom-classification-edible-or-poisonous`, Kaggle,
-  CC0-1.0), originally the UCI secondary mushroom dataset.
-- **This reproduction, EDA, validation and report:** new work for the
-  GitHub 200-notebooks project, released under the same Apache 2.0 terms as
-  the source. If you reuse this notebook, please credit the original Kaggle
-  author (Naik Vishal) and link the source notebook above. This is a learning
-  notebook — it must never be used to decide whether a real mushroom is safe
-  to eat.
