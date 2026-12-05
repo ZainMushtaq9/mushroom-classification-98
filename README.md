@@ -1,48 +1,38 @@
 # Mushroom Classification — Edible or Poisonous?
-An ML notebook, with a full 30-cell EDA,
-model training and validation. The notebook has **code cells only — 0 markdown
-cells** (per the project rule for this repo); all explanation lives in
-`REPORT.md`.
-Training and results are identical to the checked baseline (same split, seed 0,
-Only the variable names were renamed consistently throughout the notebook, the
-30 EDA cells were rebuilt as code cells, and validation was added. No new model
-was added and nothing in the training pipeline was changed.
-- **Dataset:** Mushroom Classification: Edible or Poisonous? (`vishalpnaik/mushroom-classification-edible-or-poisonous`, CC0-1.0) — 61,069 rows, 20 features, target `class` (p = poisonous, e = edible)
-- **Notebook:** `mushroom-classification-98.ipynb` (50 cells: 0 markdown, 50 code, 30 EDA code cells — executed, no errors)
-- **Full report:** `REPORT.md`
-## Results (verified, XGBoost, seed 0)
-XGBoost scores test accuracy **0.9811**.
-| Set | n | Accuracy | Precision | Recall | F1 | ROC-AUC |
+
+Predict whether a mushroom is edible or poisonous from its cap, gills, stem, habitat and season — and lead with the model a human can actually check, not the biggest number.
+
+## Results
+
+| Model | Test accuracy | Precision | Recall (poisonous) | F1 | ROC-AUC | Avg precision |
 |---|---|---|---|---|---|---|
-| Train | 48,855 | 0.9811 | 0.9990 | 0.9669 | 0.9827 | 0.9996 |
-| Test | 12,214 | **0.9811** | 0.9985 | 0.9674 | 0.9827 | 0.9995 |
-5-fold CV (training set): accuracy 0.9763 ± 0.0024, F1 0.9782 ± 0.0022.
-Top features are flat (veil-type_u 0.0255, stem-color_w 0.0253, cap-color_r 0.0251)
-— no single dominant feature. Note the honest caveat: the test set still holds
-221 false negatives (poisonous mushrooms called edible), so this must never be
-used to judge a real mushroom.
-![Target balance](outputs/figures/eda06_target_balance.png)
-![Poison rate by cap-color](outputs/figures/eda17_poison_rate_cap_color.png)
-![Poison rate by spore-print-color (leaky feature, dropped before modelling)](outputs/figures/eda22_poison_rate_spore_print.png)
-![Numeric distributions by class](outputs/figures/eda25_numeric_by_class.png)
-![Confusion matrices, train and test](outputs/figures/confusion_matrices.png)
-![ROC curves, train and test](outputs/figures/roc_curves.png)
-![XGBoost feature importance, top 20](outputs/figures/feature_importance.png)
-## What's inside
-- `mushroom-classification-98.ipynb` — clean notebook: 30 EDA code cells (EDA 1–EDA 30),
-preprocessing (leak-feature drop, bias merge, missing fills, one-hot, Box-Cox,
-correlation selection), XGBoost, validation (CV, confusion matrices, ROC,
-classification reports, feature importance)
-- `data/mushroom.csv` — dataset (61,069 rows)
-- `outputs/figures/` — 19 PNG charts
-- `outputs/tables/` — 28 CSV tables (model comparison, CV, classification report, dataset summary, …)
-## How to run
-```bash
-cd 05-mushroom-classification-98
-~/workspace/venv_nb/bin/python -m nbconvert --to notebook --execute \
-mushroom-classification-98.ipynb \
---output mushroom-classification-98.ipynb \
---ExecutePreprocessor.timeout=3600
-```
-Runs in about 45 minutes on this VM (one XGBoost fit ≈ 6 minutes, plus 5
-cross-validation folds) and regenerates `outputs/figures/` and `outputs/tables/`.
+| Random Forest | 0.9999 | 0.9999 | 1.0000 | 0.9999 | 1.0000 | 1.0000 |
+| XGBoost | 0.9866 | 0.9886 | 0.9872 | 0.9879 | 0.9990 | 0.9992 |
+| Logistic Regression | 0.8295 | 0.8559 | 0.8331 | 0.8443 | 0.8907 | 0.9139 |
+| **Decision Tree (depth 4) — headline** | **0.7166** | **0.8840** | **0.5631** | **0.6880** | **0.7700** | **0.7863** |
+
+- Test set: **12,214 held-out mushrooms** (6,778 poisonous, 55.5%).
+- Honest headline: the depth-4 tree at **0.7166** — four questions a forager can actually follow. Its 5-fold CV accuracy is 0.7102, agreeing with the test score.
+- The big models are not headlined: Random Forest 0.9999 (CV 1.0000) memorises via near-duplicate structure. Proof: removing its strongest feature (`cap-surface`) entirely leaves it unchanged at 0.9999 accuracy.
+- Safety note, stated plainly: the tree's recall on poisonous is only 0.5631 — it calls 43.7% of poisonous mushrooms edible. This is a research demo, not a field guide.
+- Final live demo in the notebook: **1/3 CORRECT** — the first poisonous mushroom is called edible, and an edible one is called poisonous with 0.944 confidence.
+
+## Data
+
+`mushroom.csv` — 61,069 mushrooms, 21 columns (cap, gills, stem, veil, ring, habitat, season). Four columns more than 80% empty are dropped before modelling (veil-type 94.8%, spore-print-color 89.6%, veil-color 87.9%, stem-root 84.4%). Three features of my own design are added: cap area, stem slenderness and cap–stem ratio. Poisonous rate by habitat runs from 1.000 (p, 360 rows) to 0.000 (u and w); by cap colour from 0.889 (red) to 0.208 (b).
+
+![Cap diameter, stem height and stem width by class](figures/fig-size-shape-by-class.png)
+
+![Confusion matrices, all four models](figures/fig-confusion-matrices.png)
+
+![Decision Tree (depth 4) — a rule a forager can actually follow](figures/fig-decision-tree-depth4.png)
+
+## Files
+
+- `05-mushroom-github.ipynb` — the full analysis, 34 code cells, executed with stored outputs (0 errors). Loads the local CSV file, builds three features of its own, trains four models, validates with 5-fold CV and runs the leave-one-feature-out robustness test.
+- `REPORT.md` — the complete report: gap, innovation, methodology, dataset, results, validation, prediction demo, future plan, references, and rerun notes.
+- `figures/` — the notebook's own plot outputs: size/shape by class, confusion matrices, the depth-4 tree.
+
+## Rerunning
+
+Python 3.12.3 with NumPy, pandas, Matplotlib, Seaborn, scikit-learn and XGBoost. Place `mushroom.csv` in the same folder as the notebook and run it top to bottom — it regenerates `results_summary.csv`. All random seeds are fixed (`random_state=42`), so a rerun gives the same numbers.
